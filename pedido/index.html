@@ -110,5 +110,18 @@ footer p+p{margin-top:6px}
 <p><a href="/catalogo">Catálogo</a> · <a href="/escultura">Escultura personalizada</a> · <a href="/pedido">Faça seu pedido</a></p>
 <p><a href="mailto:contato@glipho.com.br">contato@glipho.com.br</a> · <a href="https://www.instagram.com/gliphobr/">@gliphobr</a></p>
 </footer>
+<script>
+/* Origem do contato: ?origem=... acrescenta uma frase na mensagem do WhatsApp (D: QR das pecas, 18/12/2026) */
+(function(){try{
+  var ORIGENS={'qr-peca':'Vi o QR code numa peça GLIPHO.'};
+  var o=new URLSearchParams(location.search).get('origem');
+  var frase=o&&ORIGENS[o]; if(!frase) return;
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    var u=new URL(a.href), t=u.searchParams.get('text')||'';
+    t=t.replace(/^Olá!\s*/,'');
+    a.href=u.origin+u.pathname+'?text='+encodeURIComponent('Olá! '+frase+' '+t);
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
